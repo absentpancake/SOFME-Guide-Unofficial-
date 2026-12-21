@@ -115,3 +115,121 @@ const CARDS = [
         <a href="#idx-toc" class="toc-tile"><div class="toc-badge">CBRN</div><div class="toc-info"><div class="toc-title">CBRN & HAZMAT</div><div class="toc-desc">Chemical, Rad/Nuc, Bio, White Phosphorus, RF/EMF</div></div><div class="toc-arrow">&gt;</div></a>
         <a href="#idx-toc" class="toc-tile"><div class="toc-badge">OPS</div><div class="toc-info"><div class="toc-title">PFC, EVAC, LOADOUTS & K9</div><div class="toc-desc">72-Hr PCC, 9-Line, RLCS/M-9 Kits, CCP, MWD CPGs</div></div><div class="toc-arrow">&gt;</div></a>
       </div>
+      <div class="ref-footer">[REF: JTS CPG Index &amp; CoTCCC Guidelines] | #idx-toc</div>
+    `
+  },
+  {
+    id: 'card-AIR-tension-pneumo',
+    activeRail: 'AIR',
+    bottomLinks: [
+      { label: 'TENSION PNEUMO', href: '#card-AIR-tension-pneumo', active: true },
+      { label: 'BURN DRIPS', href: '#card-WND-burn-drips' },
+      { label: 'MASTER INDEX', href: '#idx-toc' },
+      { label: 'TOP', href: '#idx-toc' }
+    ],
+    html: [
+      '<div class="zone-banner">',
+      '  <div class="card-title">TENSION PNEUMOTHORAX</div>',
+      '  <div class="card-subtitle">NEEDLE DECOMPRESSION | [AIR] - TFC / PFC</div>',
+      '  <ul class="red-flag-list">',
+      '    <li><span class="tag tag-assess">ASSESS</span> Severe progressive dyspnea + chest trauma</li>',
+      '    <li><span class="tag tag-assess">ASSESS</span> Absent unilateral breath sounds + hypoxia</li>',
+      '    <li><span class="tag tag-assess">ASSESS</span> Shock / hypotension + JVD / tracheal shift</li>',
+      '  </ul>',
+      '  <div class="warning-bar">IMMEDIATE LIFE THREAT: DECOMPRESS CHEST NOW</div>',
+      '</div>',
+      '<div class="algo-box">[Chest Trauma + Distress?]\n  ├── [YES] ─► Decompress 4th/5th AAL or 2nd MCL\n  │              └─► Improved? [YES] ─► Secure | [NO] ─► Repeat\n  └── [NO]  ─► Apply Vented Chest Seal &amp; Monitor</div>',
+      '<div class="graphic-panel">',
+      '  <div class="graphic-header">[GRAPHIC PLACEHOLDER: ANTERIOR &amp; LATERAL NEEDLE D]</div>',
+      '  <div class="graphic-specs">• <b>View:</b> 45° anterior-lateral right hemithorax + zoomed rib inset.<br>• <b>Targets:</b> 4th/5th ICS Anterior Axillary Line (AAL) &amp; 2nd ICS MCL.<br>• <b>Callouts:</b> 90° entry over SUPERIOR rib margin; Avoid subcostal vessels.</div>',
+      '</div>',
+      '<div class="step-stack">',
+      '  <div class="step-card"><div class="step-line1">1. SELECT &amp; CLEANSE SITE — 4th/5th AAL (or 2nd MCL)</div><div class="step-line2"><span class="tag tag-equip">EQUIP</span> Betadine / Alcohol wipe | <span class="tag tag-assess">ASSESS</span> Palpate superior rib border</div></div>',
+      '  <div class="step-card"><div class="step-line1">2. INSERT CATHETER — 90° Perpendicular to Chest Wall</div><div class="step-line2"><span class="tag tag-equip">EQUIP</span> 14G or 10G 3.25" needle/cath | <span class="tag tag-assess">ASSESS</span> Advance to hub; hear air hiss</div></div>',
+      '  <div class="step-card"><div class="step-line1">3. REMOVE NEEDLE — Leave Catheter In Place</div><div class="step-line2"><span class="tag tag-equip">EQUIP</span> Secure hub with tape / vented seal | <span class="tag tag-assess">ASSESS</span> Check chest rise &amp; SpO2</div></div>',
+      '  <div class="step-card"><div class="step-line1">4. ANALGESIA — Ketamine 20mg IV/IO (0.2–0.3 mg/kg)</div><div class="step-line2"><span class="tag tag-drug">DRUG</span> Slow push q20m PRN | <span class="tag tag-assess">ASSESS</span> Repeat Needle D if signs recur</div></div>',
+      '</div>',
+      '<div class="zone-callout">',
+      '  <p><span class="tag tag-crit">PITFALLS</span> Medial to nipple line (cardiac box); inferior rib border (vessels); catheter kinking.</p>',
+      '  <p><span class="tag tag-aust">AUSTERE</span> If air re-accumulates after 2 attempts -&gt; Finger/Tube Thoracostomy.</p>',
+      '  <p><span class="tag tag-k9">K9-ALERT</span> Dogs: Decompress at <b>7th–9th ICS</b> dorsal-lateral chest wall.</p>',
+      '</div>',
+      '<div class="ref-footer">[REF: JTS CPG - Thoracic Trauma &amp; TCCC 2024] | #card-AIR-tension-pneumo</div>'
+    ].join('')
+  },
+  {
+    id: 'card-WND-burn-drips',
+    activeRail: 'WND',
+    bottomLinks: [
+      { label: 'BURN DRIPS', href: '#card-WND-burn-drips', active: true },
+      { label: 'TENSION PNEUMO', href: '#card-AIR-tension-pneumo' },
+      { label: 'MASTER INDEX', href: '#idx-toc' },
+      { label: 'TOP', href: '#idx-toc' }
+    ],
+    html: [
+      '<div class="zone-banner">',
+      '  <div class="card-title">BURN FLUID &amp; DRIP-RATE MATRIX</div>',
+      '  <div class="card-subtitle">USAISR RULE OF 10s (LACTATED RINGER\'S) | [WND] - TFC/PFC</div>',
+      '  <div class="warning-bar">LOCKED TO: 10 gtt/mL MACRO-DRIP SET (COUNT PER 15 SEC)</div>',
+      '</div>',
+      '<table class="drip-table">',
+      '  <thead><tr><th>WT (kg)</th><th>20% TBSA</th><th>30% TBSA</th><th>40% TBSA</th><th>50% TBSA</th><th>60% TBSA</th></tr></thead>',
+      '  <tbody>',
+      '    <tr><td>40–80 kg</td><td>200 mL/hr<span class="drip-sub">8 gtt/15s</span></td><td>300 mL/hr<span class="drip-sub">13 gtt/15s</span></td><td>400 mL/hr<span class="drip-sub">17 gtt/15s</span></td><td>500 mL/hr<span class="drip-sub">21 gtt/15s</span></td><td>600 mL/hr<span class="drip-sub">25 gtt/15s</span></td></tr>',
+      '    <tr><td>90 kg</td><td>300 mL/hr<span class="drip-sub">13 gtt/15s</span></td><td>400 mL/hr<span class="drip-sub">17 gtt/15s</span></td><td>500 mL/hr<span class="drip-sub">21 gtt/15s</span></td><td>600 mL/hr<span class="drip-sub">25 gtt/15s</span></td><td>700 mL/hr<span class="drip-sub">29 gtt/15s</span></td></tr>',
+      '    <tr><td>100 kg</td><td>400 mL/hr<span class="drip-sub">17 gtt/15s</span></td><td>500 mL/hr<span class="drip-sub">21 gtt/15s</span></td><td>600 mL/hr<span class="drip-sub">25 gtt/15s</span></td><td>700 mL/hr<span class="drip-sub">29 gtt/15s</span></td><td>800 mL/hr<span class="drip-sub">33 gtt/15s</span></td></tr>',
+      '    <tr><td>110 kg</td><td>500 mL/hr<span class="drip-sub">21 gtt/15s</span></td><td>600 mL/hr<span class="drip-sub">25 gtt/15s</span></td><td>700 mL/hr<span class="drip-sub">29 gtt/15s</span></td><td>800 mL/hr<span class="drip-sub">33 gtt/15s</span></td><td>900 mL/hr<span class="drip-sub">38 gtt/15s</span></td></tr>',
+      '  </tbody>',
+      '</table>',
+      '<div class="step-stack">',
+      '  <div class="step-card"><div class="step-line1"><span class="tag tag-equip">EQUIP</span> TUBING DROP-FACTOR CONVERSION</div><div class="step-line2">15 gtt/mL = Multiply drops × 1.5 | 60 gtt/mL = 1 gtt/sec per 60 mL/hr</div></div>',
+      '  <div class="step-card"><div class="step-line1"><span class="tag tag-assess">ASSESS</span> HOURLY FOLEY UOP TITRATION</div><div class="step-line2">Target UOP: <b>30–50 mL/hr</b> — Adjust LR rate ± 20% every hour</div></div>',
+      '  <div class="step-card"><div class="step-line1"><span class="tag tag-aust">AUSTERE</span> NO IV FLUIDS / &lt;40% TBSA CONSCIOUS</div><div class="step-line2">Give Oral Rehydration Salts (ORS) 100–200 mL/hr PO/NG; monitor UOP</div></div>',
+      '</div>',
+      '<div class="zone-callout">',
+      '  <p><span class="tag tag-crit">PITFALLS</span> Bolusing LR (causes compartment syndrome/pulmonary edema); counting 1° erythema.</p>',
+      '  <p><b>EVAC:</b> URGENT | <b>PFC:</b> Add Albumin/FFP at 8–12h if projected 24h volume &gt; 1500 mL/hr.</p>',
+      '</div>',
+      '<div class="ref-footer">[REF: JTS CPG - Burn Care (ID: 12)] | #card-WND-burn-drips</div>'
+    ].join('')
+  }
+];
+
+const app = document.getElementById('app');
+CARDS.forEach(card => {
+  const sec = document.createElement('section');
+  sec.className = 'sofme-card';
+  sec.id = card.id;
+
+  const body = document.createElement('div');
+  body.className = 'card-body';
+  body.innerHTML = card.html;
+
+  const rail = document.createElement('nav');
+  rail.className = 'right-rail';
+  RAILS.forEach(r => {
+    const a = document.createElement('a');
+    a.className = 'rail-tab' + (r.id === card.activeRail ? ' active' : '');
+    a.href = r.href;
+    a.textContent = r.id;
+    rail.appendChild(a);
+  });
+
+  const bottom = document.createElement('nav');
+  bottom.className = 'bottom-bar';
+  card.bottomLinks.forEach(b => {
+    const a = document.createElement('a');
+    a.className = 'topic-btn' + (b.active ? ' active' : '');
+    a.href = b.href;
+    a.textContent = b.label;
+    bottom.appendChild(a);
+  });
+
+  sec.appendChild(body);
+  sec.appendChild(rail);
+  sec.appendChild(bottom);
+  app.appendChild(sec);
+});
+</script>
+</body>
+</html>
