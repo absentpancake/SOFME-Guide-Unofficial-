@@ -5,228 +5,36 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
 <title>SOFME Clinical Guidebook</title>
 <style>
-  /* ==========================================================================
-     1. GLOBAL & OLED TRUE-BLACK BASE
-     ========================================================================== */
-  * {
-    box-sizing: border-box;
-    margin: 0;
-    padding: 0;
-    -webkit-print-color-adjust: exact !important;
-    print-color-adjust: exact !important;
-  }
+  * { box-sizing: border-box; margin: 0; padding: 0; -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
+  html { scroll-behavior: smooth; background-color: #000000; }
+  body { background-color: #000000; color: #FFFFFF; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; font-size: 13px; line-height: 1.3; display: flex; flex-direction: column; align-items: center; }
+  a { text-decoration: none; color: inherit; }
 
-  html {
-    scroll-behavior: smooth;
-    background-color: #000000;
-  }
-
-  body {
-    background-color: #000000;
-    color: #FFFFFF;
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-    font-size: 13px;
-    line-height: 1.3;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-  }
-
-  a {
-    text-decoration: none;
-    color: inherit;
-  }
-
-  /* ==========================================================================
-     2. MOBILE SCREEN VIEWPORT & PRINT PDF PAGE SIZING
-     ========================================================================== */
-  @page {
-    size: 4.5in 9.75in;
-    margin: 0;
-  }
-
-  .sofme-card {
-    width: 100%;
-    max-width: 480px;
-    min-height: 100dvh;
-    background-color: #000000;
-    border-bottom: 3px solid #222222;
-    display: grid;
-    grid-template-columns: 1fr 46px; /* Main Content + Gloved Thumb Rail */
-    grid-template-rows: 1fr 52px;    /* Main Vertical Stack + Bottom Thumb Bar */
-    position: relative;
-  }
-
+  @page { size: 4.5in 9.75in; margin: 0; }
+  .sofme-card { width: 100%; max-width: 480px; min-height: 100dvh; background-color: #000000; border-bottom: 3px solid #222222; display: grid; grid-template-columns: 1fr 46px; grid-template-rows: 1fr 52px; position: relative; }
   @media print {
     body { display: block; }
-    .sofme-card {
-      width: 4.5in;
-      height: 9.75in;
-      min-height: 9.75in;
-      max-width: none;
-      border: none;
-      page-break-after: always;
-      break-after: page;
-      overflow: hidden;
-    }
-    .sofme-card:last-child {
-      page-break-after: auto;
-      break-after: auto;
-    }
+    .sofme-card { width: 4.5in; height: 9.75in; min-height: 9.75in; max-width: none; border: none; page-break-after: always; break-after: page; overflow: hidden; }
+    .sofme-card:last-child { page-break-after: auto; break-after: auto; }
   }
 
-  .card-body {
-    grid-column: 1 / 2;
-    grid-row: 1 / 2;
-    padding: 10px 8px 8px 10px;
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-    gap: 8px;
-  }
+  .card-body { grid-column: 1 / 2; grid-row: 1 / 2; padding: 10px 8px 8px 10px; display: flex; flex-direction: column; justify-content: space-between; gap: 8px; }
+  .right-rail { grid-column: 2 / 3; grid-row: 1 / 2; background-color: #080808; border-left: 2px solid #2A2A2A; display: flex; flex-direction: column; justify-content: space-between; padding: 8px 4px; gap: 5px; }
+  .rail-tab { flex: 1; min-height: 40px; display: flex; align-items: center; justify-content: center; background-color: #141414; border: 1.5px solid #444444; border-radius: 5px; color: #E0E0E0; font-size: 11px; font-weight: 800; }
+  .rail-tab.active { background-color: #FFB300; border-color: #FFB300; color: #000000; font-weight: 900; }
 
-  /* ==========================================================================
-     3. RIGHT-EDGE SECTION RAIL (PERSISTENT MACRO-NAV: [IDX] - [OPS])
-     ========================================================================== */
-  .right-rail {
-    grid-column: 2 / 3;
-    grid-row: 1 / 2;
-    background-color: #080808;
-    border-left: 2px solid #2A2A2A;
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-    padding: 8px 4px;
-    gap: 5px;
-  }
+  .bottom-bar { grid-column: 1 / 3; grid-row: 2 / 3; background-color: #0A0A0A; border-top: 3px solid #FFB300; display: flex; align-items: center; justify-content: space-between; padding: 6px 8px; gap: 5px; }
+  .topic-btn { flex: 1; height: 38px; display: flex; align-items: center; justify-content: center; background-color: #161616; border: 1.5px solid #555555; border-radius: 5px; color: #FFFFFF; font-size: 10px; font-weight: 800; text-transform: uppercase; text-align: center; padding: 0 3px; }
+  .topic-btn.active { background-color: #FFB300; border-color: #FFB300; color: #000000; font-weight: 900; }
 
-  .rail-tab {
-    flex: 1;
-    min-height: 40px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    background-color: #141414;
-    border: 1.5px solid #444444;
-    border-radius: 5px;
-    color: #E0E0E0;
-    font-size: 11px;
-    font-weight: 800;
-    letter-spacing: 0.3px;
-  }
+  .zone-banner { background-color: #000000; border: 2px solid #FFB300; border-radius: 6px; padding: 8px; }
+  .card-title { font-size: 17px; font-weight: 900; color: #FFFFFF; text-transform: uppercase; line-height: 1.15; }
+  .card-subtitle { font-size: 10.5px; font-weight: 700; color: #FFB300; margin: 2px 0 6px 0; text-transform: uppercase; }
+  .red-flag-list { list-style: none; margin-bottom: 6px; }
+  .red-flag-list li { font-size: 11px; font-weight: 600; color: #F2F2F2; margin-bottom: 3px; }
+  .warning-bar { display: block; background-color: #B71C1C; border: 1.5px solid #FF5252; border-radius: 4px; padding: 5px 6px; color: #FFFFFF; font-size: 10.5px; font-weight: 900; text-align: center; text-transform: uppercase; }
 
-  .rail-tab.active {
-    background-color: #FFB300;
-    border-color: #FFB300;
-    color: #000000;
-    font-weight: 900;
-  }
-
-  /* ==========================================================================
-     4. BOTTOM TOPIC THUMB BAR (MICRO-NAV)
-     ========================================================================== */
-  .bottom-bar {
-    grid-column: 1 / 3;
-    grid-row: 2 / 3;
-    background-color: #0A0A0A;
-    border-top: 3px solid #FFB300;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    padding: 6px 8px;
-    gap: 5px;
-  }
-
-  .topic-btn {
-    flex: 1;
-    height: 38px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    background-color: #161616;
-    border: 1.5px solid #555555;
-    border-radius: 5px;
-    color: #FFFFFF;
-    font-size: 10px;
-    font-weight: 800;
-    text-transform: uppercase;
-    text-align: center;
-    padding: 0 3px;
-  }
-
-  .topic-btn.active {
-    background-color: #FFB300;
-    border-color: #FFB300;
-    color: #000000;
-    font-weight: 900;
-  }
-
-  /* ==========================================================================
-     5. ZONE 1: TOP OLED BANNER & REVERSED WARNINGS
-     ========================================================================== */
-  .zone-banner {
-    background-color: #000000;
-    border: 2px solid #FFB300;
-    border-radius: 6px;
-    padding: 8px;
-  }
-
-  .card-title {
-    font-size: 17px;
-    font-weight: 900;
-    color: #FFFFFF;
-    letter-spacing: 0.3px;
-    text-transform: uppercase;
-    line-height: 1.15;
-  }
-
-  .card-subtitle {
-    font-size: 10.5px;
-    font-weight: 700;
-    color: #FFB300;
-    margin-top: 2px;
-    margin-bottom: 6px;
-    text-transform: uppercase;
-  }
-
-  .red-flag-list {
-    list-style: none;
-    margin-bottom: 6px;
-  }
-
-  .red-flag-list li {
-    font-size: 11px;
-    font-weight: 600;
-    color: #F2F2F2;
-    margin-bottom: 3px;
-  }
-
-  .warning-bar {
-    display: block;
-    background-color: #B71C1C;
-    border: 1.5px solid #FF5252;
-    border-radius: 4px;
-    padding: 5px 6px;
-    color: #FFFFFF;
-    font-size: 10.5px;
-    font-weight: 900;
-    text-align: center;
-    text-transform: uppercase;
-  }
-
-  /* ==========================================================================
-     6. RED-LIGHT-SAFE VISUAL TAG BADGES
-     ========================================================================== */
-  .tag {
-    display: inline-block;
-    padding: 1px 4px;
-    border-radius: 3px;
-    font-size: 9.5px;
-    font-weight: 900;
-    vertical-align: middle;
-    margin-right: 3px;
-  }
-
+  .tag { display: inline-block; padding: 1px 4px; border-radius: 3px; font-size: 9.5px; font-weight: 900; vertical-align: middle; margin-right: 3px; }
   .tag-crit   { background: #B71C1C; color: #FFFFFF; border: 1px solid #FF8A80; }
   .tag-drug   { background: #0D47A1; color: #FFFFFF; border: 1px solid #82B1FF; }
   .tag-assess { background: #FFB300; color: #000000; border: 1px solid #FFE57F; }
@@ -234,166 +42,76 @@
   .tag-aust   { background: #333333; color: #FFB300; border: 1px solid #FFB300; }
   .tag-k9     { background: #4A148C; color: #FFFFFF; border: 1px solid #EA80FC; }
 
-  /* ==========================================================================
-     7. ZONE 2: FLOWCHART & GRAPHIC PLACEHOLDER
-     ========================================================================== */
-  .algo-box {
-    background-color: #0D0D0D;
-    border: 1.5px solid #444444;
-    border-radius: 5px;
-    padding: 6px;
-    font-family: "Courier New", Courier, monospace;
-    font-size: 10px;
-    font-weight: 700;
-    color: #FFFFFF;
-    white-space: pre-wrap;
-    line-height: 1.3;
-  }
+  .algo-box { background-color: #0D0D0D; border: 1.5px solid #444444; border-radius: 5px; padding: 6px; font-family: "Courier New", Courier, monospace; font-size: 10px; font-weight: 700; color: #FFFFFF; white-space: pre-wrap; line-height: 1.3; }
+  .graphic-panel { background-color: #111111; border: 1.5px dashed #FFB300; border-radius: 5px; padding: 7px 8px; }
+  .graphic-header { font-size: 10px; font-weight: 900; color: #FFB300; text-transform: uppercase; margin-bottom: 3px; }
+  .graphic-specs { font-size: 10px; color: #CCCCCC; line-height: 1.3; }
 
-  .graphic-panel {
-    background-color: #111111;
-    border: 1.5px dashed #FFB300;
-    border-radius: 5px;
-    padding: 7px 8px;
-  }
+  .step-stack { display: flex; flex-direction: column; gap: 5px; }
+  .step-card { background-color: #121212; border: 1.5px solid #3A3A3A; border-left: 4px solid #FFB300; border-radius: 4px; padding: 5px 7px; }
+  .step-line1 { font-size: 11.5px; font-weight: 800; color: #FFFFFF; }
+  .step-line2 { font-size: 10px; color: #DCDCDC; margin-top: 2px; }
 
-  .graphic-header {
-    font-size: 10px;
-    font-weight: 900;
-    color: #FFB300;
-    text-transform: uppercase;
-    margin-bottom: 3px;
-  }
-
-  .graphic-specs {
-    font-size: 10px;
-    color: #CCCCCC;
-    line-height: 1.3;
-  }
-
-  /* ==========================================================================
-     8. ZONE 3: STACKED 2-LINE MOBILE ACTION CARDS
-     ========================================================================== */
-  .step-stack {
-    display: flex;
-    flex-direction: column;
-    gap: 5px;
-  }
-
-  .step-card {
-    background-color: #121212;
-    border: 1.5px solid #3A3A3A;
-    border-left: 4px solid #FFB300;
-    border-radius: 4px;
-    padding: 5px 7px;
-  }
-
-  .step-line1 {
-    font-size: 11.5px;
-    font-weight: 800;
-    color: #FFFFFF;
-  }
-
-  .step-line2 {
-    font-size: 10px;
-    color: #DCDCDC;
-    margin-top: 2px;
-  }
-
-  /* ==========================================================================
-     9. ZONE 4: CALLOUT BOX, INDEX TILES & REFERENCE FOOTER
-     ========================================================================== */
-  .zone-callout {
-    background-color: #0F0F0F;
-    border: 1.5px solid #555555;
-    border-radius: 5px;
-    padding: 6px 8px;
-    font-size: 10px;
-    line-height: 1.3;
-    color: #EAEAEA;
-  }
-
+  .zone-callout { background-color: #0F0F0F; border: 1.5px solid #555555; border-radius: 5px; padding: 6px 8px; font-size: 10px; line-height: 1.3; color: #EAEAEA; }
   .zone-callout p { margin-bottom: 3px; }
+  .ref-footer { font-size: 8.5px; color: #888888; text-align: right; font-family: monospace; }
 
-  .ref-footer {
-    font-size: 8.5px;
-    color: #888888;
-    text-align: right;
-    font-family: monospace;
-  }
-
-  .toc-list {
-    display: flex;
-    flex-direction: column;
-    gap: 6px;
-    flex: 1;
-    justify-content: center;
-  }
-
-  .toc-tile {
-    display: flex;
-    align-items: center;
-    background-color: #121212;
-    border: 1.5px solid #444444;
-    border-radius: 5px;
-    padding: 6px 8px;
-    gap: 8px;
-  }
-
-  .toc-badge {
-    min-width: 46px;
-    padding: 5px 0;
-    background-color: #FFB300;
-    color: #000000;
-    font-size: 11px;
-    font-weight: 900;
-    text-align: center;
-    border-radius: 4px;
-  }
-
+  .toc-list { display: flex; flex-direction: column; gap: 6px; flex: 1; justify-content: center; }
+  .toc-tile { display: flex; align-items: center; background-color: #121212; border: 1.5px solid #444444; border-radius: 5px; padding: 6px 8px; gap: 8px; }
+  .toc-badge { min-width: 46px; padding: 5px 0; background-color: #FFB300; color: #000000; font-size: 11px; font-weight: 900; text-align: center; border-radius: 4px; }
   .toc-info { flex: 1; }
   .toc-title { font-size: 12px; font-weight: 800; color: #FFFFFF; }
   .toc-desc { font-size: 9.5px; color: #BBBBBB; }
   .toc-arrow { font-size: 14px; font-weight: 900; color: #FFB300; }
 
-  /* ==========================================================================
-     10. TYPE F: RAPID NUMERICAL LOOKUP & DRIP-RATE TABLE
-     ========================================================================== */
-  .drip-table {
-    width: 100%;
-    border-collapse: collapse;
-    font-size: 10px;
-    text-align: center;
-  }
-
-  .drip-table th {
-    background-color: #1F1F1F;
-    color: #FFB300;
-    font-weight: 900;
-    border: 1.5px solid #555555;
-    padding: 5px 2px;
-  }
-
-  .drip-table td {
-    border: 1.5px solid #444444;
-    padding: 5px 2px;
-    color: #FFFFFF;
-    font-weight: 800;
-  }
-
+  .drip-table { width: 100%; border-collapse: collapse; font-size: 10px; text-align: center; }
+  .drip-table th { background-color: #1F1F1F; color: #FFB300; font-weight: 900; border: 1.5px solid #555555; padding: 5px 2px; }
+  .drip-table td { border: 1.5px solid #444444; padding: 5px 2px; color: #FFFFFF; font-weight: 800; }
   .drip-table tr:nth-child(odd) td { background-color: #000000; }
   .drip-table tr:nth-child(even) td { background-color: #161616; }
-
-  .drip-sub {
-    display: block;
-    font-size: 9px;
-    font-weight: 700;
-    color: #FFB300;
-  }
+  .drip-sub { display: block; font-size: 9px; font-weight: 700; color: #FFB300; }
 </style>
 </head>
 <body>
+<div id="app"></div>
 
-<!-- ==========================================================================
-     SLIDE 1: MASTER TABLE OF CONTENTS (#idx-toc — TYPE D1)
-     ========================================================================== -->
+<script>
+const RAILS = [
+  { id: 'IDX', href: '#idx-toc' },
+  { id: 'AIR', href: '#card-AIR-tension-pneumo' },
+  { id: 'CIRC', href: '#idx-toc' },
+  { id: 'HEAD', href: '#idx-toc' },
+  { id: 'WND', href: '#card-WND-burn-drips' },
+  { id: 'MED', href: '#idx-toc' },
+  { id: 'ENV', href: '#idx-toc' },
+  { id: 'CBRN', href: '#idx-toc' },
+  { id: 'OPS', href: '#idx-toc' }
+];
+
+const CARDS = [
+  {
+    id: 'idx-toc',
+    activeRail: 'IDX',
+    bottomLinks: [
+      { label: 'TOC: 9-SEC', href: '#idx-toc', active: true },
+      { label: 'TENSION PNEUMO', href: '#card-AIR-tension-pneumo' },
+      { label: 'BURN DRIPS', href: '#card-WND-burn-drips' },
+      { label: 'HOME', href: '#idx-toc' }
+    ],
+    html: `
+      <div class="zone-banner">
+        <div class="card-title">SOFME CLINICAL GUIDEBOOK</div>
+        <div class="card-subtitle">JTS CPG & TCCC MASTER INDEX | [IDX] - HOME</div>
+        <a href="#card-AIR-tension-pneumo" class="warning-bar">EMERGENCY JUMP: [TENSION PNEUMO &gt;] &nbsp;|&nbsp; [BURN DRIPS &gt;]</a>
+      </div>
+      <div class="toc-list">
+        <a href="#idx-toc" class="toc-tile"><div class="toc-badge">IDX</div><div class="toc-info"><div class="toc-title">MASTER INDEX & TCCC</div><div class="toc-desc">TCCC Flow, A–Z Index, K9-TCCC, Telemedicine</div></div><div class="toc-arrow">&gt;</div></a>
+        <a href="#card-AIR-tension-pneumo" class="toc-tile"><div class="toc-badge">AIR</div><div class="toc-info"><div class="toc-title">AIRWAY & BREATHING</div><div class="toc-desc">Surgical Cric, Needle D, Chest Tube, Vent, UPAC</div></div><div class="toc-arrow">&gt;</div></a>
+        <a href="#idx-toc" class="toc-tile"><div class="toc-badge">CIRC</div><div class="toc-info"><div class="toc-title">CIRCULATION, BLOOD & SHOCK</div><div class="toc-desc">Massive Hemorrhage, LTOWB, REBOA, DCR, Thoracotomy</div></div><div class="toc-arrow">&gt;</div></a>
+        <a href="#idx-toc" class="toc-tile"><div class="toc-badge">HEAD</div><div class="toc-info"><div class="toc-title">NEURO, SPINE & SENSORY</div><div class="toc-desc">TBI / MACE, Spine, Ocular / Eye, Aural / Hearing</div></div><div class="toc-arrow">&gt;</div></a>
+        <a href="#card-WND-burn-drips" class="toc-tile"><div class="toc-badge">WND</div><div class="toc-info"><div class="toc-title">WOUNDS, BURNS & ORTHO</div><div class="toc-desc">Burns / TBSA, Drip Matrix, Amputation, Compartment</div></div><div class="toc-arrow">&gt;</div></a>
+        <a href="#idx-toc" class="toc-tile"><div class="toc-badge">MED</div><div class="toc-info"><div class="toc-title">DRUGS, PAIN & CRITICAL CARE</div><div class="toc-desc">Ketamine, TXA, Abx, Sepsis, i-STAT, 41 TMEPs</div></div><div class="toc-arrow">&gt;</div></a>
+        <a href="#idx-toc" class="toc-tile"><div class="toc-badge">ENV</div><div class="toc-info"><div class="toc-title">ENVIRONMENTAL & TOX</div><div class="toc-desc">Hypothermia, Trench Foot, Heat, Altitude, Snakebite</div></div><div class="toc-arrow">&gt;</div></a>
+        <a href="#idx-toc" class="toc-tile"><div class="toc-badge">CBRN</div><div class="toc-info"><div class="toc-title">CBRN & HAZMAT</div><div class="toc-desc">Chemical, Rad/Nuc, Bio, White Phosphorus, RF/EMF</div></div><div class="toc-arrow">&gt;</div></a>
+        <a href="#idx-toc" class="toc-tile"><div class="toc-badge">OPS</div><div class="toc-info"><div class="toc-title">PFC, EVAC, LOADOUTS & K9</div><div class="toc-desc">72-Hr PCC, 9-Line, RLCS/M-9 Kits, CCP, MWD CPGs</div></div><div class="toc-arrow">&gt;</div></a>
+      </div>
